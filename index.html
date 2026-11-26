@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<title>Liste di taglio 4B</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Liste di taglio verghe e nesting lamiere di 4B S.r.l.">
+<meta name="theme-color" content="#cf2027">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Liste taglio">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#eef0f2;color:#1a1e22}
+  .box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
+  img{width:96px;height:96px}
+  a{display:inline-block;background:#cf2027;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px}
+  p{margin:0;color:#6a747e;font-size:.9rem;max-width:340px}
+</style>
+</head>
+<body>
+<div class="box">
+  <img src="icon-192.png" alt="">
+  <strong>Liste di taglio 4B</strong>
+  <p>Apertura in corso… Serve l'account Google @4bellotto.com.</p>
+  <a id="vai" href="https://script.google.com/a/macros/4bellotto.com/s/AKfycbyHazgJdjMUOaF2hIGCrpndKZNsEdoD0q30IJAzd1lCsvDOA5FNeEezHKyJZn6fPDq2/exec">Apri il programma</a>
+</div>
+<script>
+  // l'app vera è su Google (Apps Script): ci si va direttamente, così l'accesso
+  // con l'account aziendale funziona anche su iPhone
+  var URL_APP = 'https://script.google.com/a/macros/4bellotto.com/s/AKfycbyHazgJdjMUOaF2hIGCrpndKZNsEdoD0q30IJAzd1lCsvDOA5FNeEezHKyJZn6fPDq2/exec';
+  setTimeout(function(){ location.replace(URL_APP); }, 300);
+</script>
+</body>
+</html>

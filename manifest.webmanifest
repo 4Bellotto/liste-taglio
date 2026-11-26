@@ -1,0 +1,14 @@
+{
+  "name": "Liste di taglio 4B",
+  "short_name": "Liste taglio",
+  "description": "Liste di taglio verghe e nesting lamiere di 4B S.r.l.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#eef0f2",
+  "theme_color": "#cf2027",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
