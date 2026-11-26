@@ -5,33 +5,34 @@
 <title>Liste di taglio 4B</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Liste di taglio verghe e nesting lamiere di 4B S.r.l.">
-<meta name="theme-color" content="#cf2027">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Liste taglio">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
-  html,body{margin:0;height:100%;font-family:Arial,Helvetica,sans-serif;background:#eef0f2;color:#1a1e22}
-  .box{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
-  img{width:96px;height:96px}
-  a{display:inline-block;background:#cf2027;color:#fff;text-decoration:none;font-weight:bold;padding:12px 22px;border-radius:8px}
-  p{margin:0;color:#6a747e;font-size:.9rem;max-width:340px}
+  html,body{margin:0;height:100%;background:#eef0f2;overflow:hidden}
+  /* l'app vera (Google Apps Script) dentro la pagina: così resta l'icona di questa pagina
+     e non compare la scritta di Google "creata da un utente di Google Apps Script" */
+  #app{position:fixed;left:0;right:0;bottom:0;top:env(safe-area-inset-top,0);width:100%;
+       height:calc(100% - env(safe-area-inset-top,0px));border:0;background:transparent}
+  #attesa{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;
+          font:600 15px Arial,Helvetica,sans-serif;color:#6a747e;pointer-events:none}
+  #attesa img{width:84px;height:84px}
 </style>
 </head>
 <body>
-<div class="box">
-  <img src="icon-192.png" alt="">
-  <strong>Liste di taglio 4B</strong>
-  <p>Apertura in corso… All'avvio il programma chiede il PIN.</p>
-  <a id="vai" href="https://script.google.com/macros/s/AKfycbyHazgJdjMUOaF2hIGCrpndKZNsEdoD0q30IJAzd1lCsvDOA5FNeEezHKyJZn6fPDq2/exec">Apri il programma</a>
-</div>
+<div id="attesa"><img src="icon-192.png" alt=""><span>Liste di taglio 4B…</span></div>
+<iframe id="app" title="Liste di taglio 4B" allow="clipboard-read; clipboard-write"
+  src="https://script.google.com/macros/s/AKfycbyHazgJdjMUOaF2hIGCrpndKZNsEdoD0q30IJAzd1lCsvDOA5FNeEezHKyJZn6fPDq2/exec"></iframe>
 <script>
-  // l'app vera è su Google (Apps Script): ci si va direttamente, così funziona anche su iPhone
-  var URL_APP = 'https://script.google.com/macros/s/AKfycbyHazgJdjMUOaF2hIGCrpndKZNsEdoD0q30IJAzd1lCsvDOA5FNeEezHKyJZn6fPDq2/exec';
-  setTimeout(function(){ location.replace(URL_APP); }, 300);
+  document.getElementById('app').addEventListener('load', function(){
+    document.getElementById('attesa').style.display = 'none';
+  });
 </script>
 </body>
 </html>
